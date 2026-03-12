@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link href="https://fonts.googleapis.com" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gsmifikasi Mosaic</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="overlay">
+<div id="app">
+
+<!-- PAGE 1 INTRO -->
+<section id="page-intro" class="page active">
+<img src="mascot.png" class="mascot">
+<h1>WELCOME FUTURE DATA ANALYST(???) ea</h1>
+
+<p class="text">
+Kali ini kamu akan beperan sebagai seorang data analyst untuk sebuah platform streaming (OTT)! Tugas kamu adalah memutuskan film seperti apa yang harus diproduksi/rekomendasi(???) berdasarkan tren audiens.
+</p>
+
+<button onclick="startGame()">Start Analysis</button>
+</section>
+
+
+<!-- PAGE 2 CONTEXT -->
+<section id="page-context" class="page">
+<img src="mascot.png" class="mascot">
+<h2>AUDIENCE TREND DETECTED (random)</h2>
+
+<p id="contextText" class="text"></p>
+
+<button onclick="goBuilder()">Create Film</button>
+</section>
+
+
+<!-- PAGE 3 BUILD -->
+<section id="page-builder" class="page">
+
+<h2>INI PAGE MEREKA NGERANGKAI FILMNYA HARUS KEK GMN SESUAI KONTEKS</h2>
+
+<label>Genre</label>
+<select id="genre">
+<option>Romance</option>
+<option>Horror</option>
+<option>Comedy</option>
+<option>Drama</option>
+<option>Coming of Age</option>
+</select>
+
+<label>Main Character</label>
+<select id="mc">
+<option>Rangga Wisesa</option>
+<option>Heri Rektor</option>
+<option>Dinda Nurul</option>
+<option>Mahasiswa vokasi ui ux</option>
+</select>
+
+<label>Setting</label>
+<select id="setting">
+<option>Auditorium VC</option>
+<option>Kantin Vokasi</option>
+<option>Gedung Rektorat</option>
+<option>Danau Kenanga</option>
+</select>
+
+<label>Conflict</label>
+<select id="conflict">
+<option>Prof Doktor Rangga wisesa ngasih nilai 100 ke kelompok mosaic</option>
+<option>Rektor UI Heri ngasih tunjangan 1 milyar ke develop web mosaic gmomi promed25</option>
+<option>dinda cakung mokel</option>
+<option>a</option>
+</select>
+
+<label>Ending</label>
+<select id="ending">
+<option>Happy Ending</option>
+<option>Sad Ending</option>
+<option>Open Ending</option>
+<option>Never Ending Saga</option>
+</select>
+
+<button onclick="showRecap()">Next</button>
+
+</section>
+
+
+<!-- PAGE 4 RECAP -->
+<section id="page-recap" class="page">
+<img src="mascot.png" class="mascot">
+<h2>HASIL RANGKAIAN KM</h2>
+
+<div>
+<div class="result-box">
+
+<div class="result-row">
+<span class="label">Genre</span>
+<span class="colon">:</span>
+<span id="result-genre"></span>
+</div>
+
+<div class="result-row">
+<span class="label">Main Character</span>
+<span class="colon">:</span>
+<span id="result-mc"></span>
+</div>
+
+<div class="result-row">
+<span class="label">Setting</span>
+<span class="colon">:</span>
+<span id="result-setting"></span>
+</div>
+
+<div class="result-row">
+<span class="label">Conflict</span>
+<span class="colon">:</span>
+<span id="result-conflict"></span>
+</div>
+
+<div class="result-row">
+<span class="label">Ending</span>
+<span class="colon">:</span>
+<span id="result-ending"></span>
+</div>
+
+</div>
+
+<p class="text">dh yakin?</p>
+
+<button onclick="calculate()">Test Audience</button>
+
+</section>
+
+
+<!-- PAGE 5 RATING -->
+<section id="page-rating" class="page">
+<img src="mascot.png" class="mascot">
+<h2>Audience Reaction</h2>
+
+<div id="stars"></div>
+
+<p id="resultText" class="text"></p>
+
+<button onclick="showPage('page-quiz')">Next</button>
+
+</section>
+
+
+<!-- PAGE 6 QUIZ -->
+<section id="page-quiz" class="page">
+<img src="mascot.png" class="mascot">
+<h2>Kamu biasanya nonton di platform apa?</h2>
+
+<p class="text">Pilih semua platform yang pernah km pakai (biar bgus nnt bagian ini pake icon appnya aja)</p>
+
+<label><input type="checkbox" value="Netflix"> Netflix</label>
+<label><input type="checkbox" value="Disney"> Disney+</label>
+<label><input type="checkbox" value="Prime"> Amazon Prime</label>
+<label><input type="checkbox" value="HBO"> HBO</label>
+<label><input type="checkbox" value="VIU"> VIU</label>
+
+<button onclick="checkPlatform()">Next</button>
+
+</section>
+
+
+<!-- PAGE 7 QUIZ RESULT -->
+<section id="page-quiz-result" class="page">
+<img src="mascot.png" class="mascot">
+<h2>Streaming Habit Analysis</h2>
+<p class="text">(nanti respon di bawah (nnt bentuknya popup) beda" tergantung seberapa banyak dia make streaming platform gt)</p>
+
+<p id="quizResult" class="text"></p>
+
+<button onclick="showPage('page-edu')">Next</button>
+
+</section>
+
+<!-- PAGE 8 EDUKASI -->
+<section id="page-edu" class="page">
+<img src="mascot.png" class="mascot">
+<h2>Audience Insight</h2>
+
+<p class="text">
+Platform streaming seperti Netflix, Disney+, Prime, HBO, dll disebut OTT (Over The Top).
+Perusahaan OTT menggunakan data analyst untuk menganalisis kebiasaan menonton pengguna
+agar bisa menentukan film apa yang harus diproduksi atau direkomendasikan.
+Game yang kamu mainkan tadi adalah simulasi kecil dari cara data analyst
+menggunakan data tren audiens(tapi ngawang) untuk mengambil keputusan.
+Anjay.... trs boleh di page yg sama atau next page buat jelasin si mosaicnya itu ih mantaop
+</p>
+
+<button onclick="restart()">Play Again!</button>
+
+</section>
+</div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

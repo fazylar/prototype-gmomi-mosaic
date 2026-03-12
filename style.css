@@ -1,0 +1,310 @@
+/* RESET BASIC */
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+
+
+}
+
+/* BODY */
+body{
+font-family: 'Quicksand', sans-serif; /* Terapkan ke seluruh body */
+background:#423073;
+color:white;
+text-align:center;
+
+min-height:100vh;
+padding:40px 20px;
+}
+
+/* CONTAINER APP */
+#app{
+width:100%;
+max-width:600px;
+}
+
+/* TEXT STYLE */
+.text{
+text-align:center;
+line-height:1.6;
+margin:10px 0;
+}
+
+/* HEADINGS */
+h1{
+margin-bottom:15px;
+}
+
+h2{
+margin-bottom:10px;
+}
+
+/* LABEL */
+label{
+display:block;
+text-align:left;
+margin-top:15px;
+font-weight:bold;
+}
+
+/* BUTTON */
+button{
+background:#e5099c;
+color:white;
+border:none;
+
+padding:12px 20px;
+margin-top:20px;
+
+cursor:pointer;
+font-size:18px;
+
+border-radius:20px;
+
+transition:0.2s;
+}
+
+button:hover{
+opacity:0.9;
+}
+
+/* DROPDOWN */
+select{
+display:block;
+width:100%;
+
+margin:10px 0;
+padding:10px;
+
+border-radius:50px;
+border:none;
+}
+
+/* RESULT BOX */
+.result-box{
+border:1px solid rgba(255,255,255,0.4);
+border-radius:15px;
+padding:25px;
+margin:20px 0;
+text-align:left;
+}
+
+.result-row{
+display:grid;
+grid-template-columns:200px 10px 1fr;
+margin:8px 0;
+}
+
+.label{
+font-weight:bold;
+}
+
+.colon{
+text-align:center;
+}
+
+/* SPACING HASIL */
+.result-box p{
+margin:8px 0;
+}
+/* CHECKBOX QUIZ */
+input[type="checkbox"]{
+margin-right:8px;
+}
+
+/* STARS RESULT */
+#stars{
+font-size:40px;
+margin:20px 0;
+}
+
+/* IMAGE SAFETY */
+img{
+max-width:100%;
+height:auto;
+}
+
+/* MOBILE */
+@media (max-width:600px){
+
+body{
+padding:20px 15px;
+}
+
+#app{
+width:100%;
+}
+
+h1{
+font-size:24px;
+}
+
+h2{
+font-size:20px;
+}
+
+button{
+width:100%;
+font-size:16px;
+}
+
+#stars{
+font-size:32px;
+}
+}
+
+/* TABLET */
+@media (min-width:601px) and (max-width:1024px){
+
+#app{
+max-width:700px;
+}
+
+h1{
+font-size:32px;
+}
+
+h2{
+font-size:26px;
+}
+
+button{
+font-size:18px;
+padding:14px 24px;
+}
+}
+
+/* ================= */
+/* DESKTOP */
+@media (min-width:1025px){
+#app{
+max-width:800px;
+}
+h1{
+font-size:36px;
+}
+h2{
+font-size:28px;
+}
+}
+
+/* BACKGROUND OVERLAY */
+.overlay{
+min-height:100vh;
+width:100%;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+padding:20px;
+}
+
+/* POPUP BOX */
+
+.page{
+display:none;
+position:relative;
+
+background:#1c1c1c;
+border-radius:20px;
+padding:30px;
+
+border:2.5px solid #e5099c;
+
+max-width:600px;
+width:100%;
+margin:auto;
+
+animation:popup .4s ease;
+}
+
+.page.active{
+display:block;
+}
+
+/* POPUP ANIMATION */
+@keyframes popup{
+from{
+opacity:0;
+transform:scale(0.8);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+/* DEFAULT MASCOT (page lain) */
+.mascot{
+position:absolute;
+
+top:-70px;
+right:-70px;
+width:clamp(140px, 22vw, 260px);
+animation: float-tilt 3s ease-in-out infinite alternate;
+will-change: transform;
+}
+
+/* FLOAT MIRING (default pages) */
+@keyframes float-tilt{
+0%{
+transform: rotate(0deg) translateY(0);
+}
+100%{
+transform: rotate(-30deg) translateY(-10px);
+}
+}
+
+/* FLOAT NAIK TURUN (untuk mascot tengah) */
+@keyframes float-vertical{
+0%{
+transform: translateX(-50%) translateY(0);
+}
+100%{
+transform: translateX(-50%) translateY(-12px);
+}
+}
+
+/* PAGE RATING */
+#page-rating .mascot{
+top:-140px;
+left:50%;
+right:auto;
+bottom:auto;
+animation: float-vertical 3s ease-in-out infinite alternate;
+}
+
+/* PAGE QUIZ RESULT */
+#page-quiz-result .mascot{
+top:-140px;
+left:50%;
+right:auto;
+bottom:auto;
+animation: float-vertical 3s ease-in-out infinite alternate;
+}
+
+/* PAGE EDU */
+#page-edu .mascot{
+top:-140px;
+left:50%;
+right:auto;
+bottom:auto;
+animation: float-vertical 3s ease-in-out infinite alternate;
+}
+
+/* PAGE QUIZ */
+#page-quiz .mascot{
+top:auto;
+bottom:15px;
+right:15px;
+left:auto;
+animation: float-tilt 3s ease-in-out infinite alternate;
+}
+
+#page-rating,
+#page-quiz-result,
+#page-edu{
+padding-top:80px;
+}
